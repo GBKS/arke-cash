@@ -24,7 +24,8 @@ export const CONTENT_PAGES = [
   '/design',
   '/open-source',
   '/ark',
-  '/faq'
+  '/faq',
+  '/press'
 ]
 
 // Every public page, in the order the sitemap lists them.

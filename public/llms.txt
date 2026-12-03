@@ -8,6 +8,7 @@ The pages under "About the wallet" and "Optional" link to plain Markdown copies.
 
 - [Screen gallery](https://arke.cash/screens/): Screens from Arké's development builds, grouped by flow (first use, restore, home, balances and refresh, receive, send, contacts, settings, deleting a wallet), each with a caption and capture date. Most were captured on signet.
 - [Screen index (JSON)](https://arke.cash/screens.json): The same screens as data: flow, caption, state, network, whether the screen is Ark-specific, capture date and image URL. Screenshots are licensed CC BY-NC 4.0.
+- [Press kit](https://arke.cash/press.md): Descriptions of Arké in three lengths, how Arké relates to Ark and Second, key facts, usage guidelines and contact. The HTML page at https://arke.cash/press/ links logos, the app icon, screenshots and imagery, and a zip of everything at https://arke.cash/press/arke-press-kit.zip.
 
 ## About the wallet
 

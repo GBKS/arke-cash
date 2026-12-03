@@ -2,7 +2,6 @@
   <section class="site-map" >
 	<nav>
 		<NuxtLink to="/how">How it works</NuxtLink>
-		<NuxtLink to="/how-technical">How the tech works</NuxtLink>
 		<NuxtLink to="/roadmap">Roadmap</NuxtLink>
 		<NuxtLink to="/design">Design</NuxtLink>
 		<NuxtLink to="/open-source">Open Source</NuxtLink>
@@ -12,6 +11,7 @@
 		<a href="https://discord.gg/THhNW5H26H" target="_blank">Discord</a>
 		<NuxtLink to="/faq">FAQ</NuxtLink>
 		<NuxtLink to="/test">Test Guide</NuxtLink>
+		<NuxtLink to="/press">Press kit</NuxtLink>
 		<div class="pair"><NuxtLink to="/terms-and-conditions">Terms</NuxtLink> &amp; <NuxtLink to="/privacy-policy">Privacy</NuxtLink></div>
 	</nav>
   </section>

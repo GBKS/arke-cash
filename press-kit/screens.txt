@@ -1,0 +1,18 @@
+# Plain screenshots in the press kit zip. The /press page links to the
+# screen gallery instead of showing these.
+#
+# id  source
+#
+# `source` is a path under Arke-sessions/screenshots without the extension
+# (3x captures only: 1170x2532). Edit this list, then run
+# scripts/build-press-kit.sh.
+
+cover           2026-11-20/191632
+wallet-created  2026-11-20/165519
+home            2026-12-02/164947
+payment-sent    2026-11-20/170132
+request         2026-11-20/165650
+transaction     2026-11-20/170850
+contacts        2026-11-20/180758
+test-bitcoin    2026-11-20/190458
+xray            2026-11-20/165110

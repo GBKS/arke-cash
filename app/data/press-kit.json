@@ -1,0 +1,7 @@
+{
+  "zipBytes": 30709138,
+  "logos": ["arke-wordmark-dark", "arke-wordmark-gold", "arke-wordmark-white"],
+  "slides": ["intro", "two-balances", "send", "recovery", "forced-move", "xray", "test-bitcoin", "get-arke"],
+  "slidesPdfBytes": 3289363,
+  "imagery": ["black-snakeskin", "bright-beige", "cover-3", "dark-red-blue", "light-pink-blue", "mushrooms", "picnic-blanket", "red", "tulips"]
+}
