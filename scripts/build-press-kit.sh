@@ -4,17 +4,16 @@
 #   scripts/build-press-kit.sh
 #
 # Inputs:
-#   press-kit/screens.txt       which plain screenshots go in the zip
+#   press-kit/screens.txt       which plain screenshots to offer
 #   press-kit/slides/NN-*.jpg   finished slides, 1920x1080, in deck order
 #   press-kit/icon/*.png        app icons, if present (otherwise taken from
 #                               the app repo)
 #   press-kit/logo/*.svg        logo files, if present (otherwise a wordmark
 #                               is drawn from DM Serif Display)
-#   content/press.md            the page copy, also shipped in the zip
 #   Arke-sessions/screenshots   override with SCREENS_SOURCE
 #   the Arke app repo           for the app icon; override with ARKE_REPO
 #
-# Needs ImageMagick 7 (magick), potrace and zip.
+# Needs ImageMagick 7 (magick) and potrace. Uses ImageOptim if installed.
 
 set -euo pipefail
 
@@ -83,8 +82,7 @@ fi
 # Screenshots -----------------------------------------------------------
 
 # Plain full-resolution screenshots, for directories and editors who lay
-# them out themselves. They ship in the zip only; the page links to the
-# screen gallery instead.
+# them out themselves. The page links to each one under the gallery link.
 grep -v '^#' "$KIT/screens.txt" | while read -r id source; do
   [ -n "$id" ] || continue
   magick "$SCREENS_SOURCE/$source.png" -strip "$OUT/screenshots/arke-$id.png"
@@ -116,29 +114,28 @@ for name in cover-3 bright-beige black-snakeskin red light-pink-blue dark-red-bl
   magick "$src" -resize 800x -quality 80 "$OUT/previews/imagery-$name.webp"
 done
 
-# Zip -------------------------------------------------------------------
+# Optimize --------------------------------------------------------------
 
-mkdir -p "$TMP/arke-press-kit"
-cp -R "$OUT/logo" "$OUT/icon" "$OUT/slides" "$OUT/screenshots" "$OUT/imagery" "$TMP/arke-press-kit/"
-# The page copy without its front matter.
-{
-  echo '# Arké press kit'
-  echo
-  echo 'Online at https://arke.cash/press/'
-  awk 'n < 2 && /^---$/ { n++; next } n >= 2' "$ROOT/content/press.md"
-} > "$TMP/arke-press-kit/README.md"
-(cd "$TMP" && zip -qr -X "$OUT/arke-press-kit.zip" arke-press-kit)
+# PNG and JPG optimization with ImageOptim, if it's installed, using its own
+# settings (lossy, if enabled there). Sources in press-kit/ stay untouched.
+IMAGEOPTIM="/Applications/ImageOptim.app/Contents/MacOS/ImageOptim"
+if [ -x "$IMAGEOPTIM" ]; then
+  find "$OUT" \( -name '*.png' -o -name '*.jpg' \) -print0 | xargs -0 "$IMAGEOPTIM" >/dev/null 2>&1 || true
+fi
 
-# What the /press page lists.
+# What the /press page lists ------------------------------------------
+
 {
-  printf '{\n  "zipBytes": %s,\n  "logos": [' "$(stat -f %z "$OUT/arke-press-kit.zip")"
+  printf '{\n  "logos": ['
   ls "$OUT/logo" | sed -n 's/\.svg$//p' | awk '{ printf "%s\"%s\"", (NR > 1 ? ", " : ""), $0 }'
   printf '],\n  "slides": ['
   ls "$KIT/slides" 2>/dev/null | sed -n 's/^[0-9][0-9]-//; s/\.jpg$//p' | awk '{ printf "%s\"%s\"", (NR > 1 ? ", " : ""), $0 }'
   printf '],\n  "slidesPdfBytes": %s' "$(stat -f %z "$OUT/slides/arke-slides.pdf" 2>/dev/null || echo 0)"
-  printf ',\n  "imagery": ['
+  printf ',\n  "screens": ['
+  grep -v '^#' "$KIT/screens.txt" | awk 'NF { printf "%s\"%s\"", (n++ ? ", " : ""), $1 }'
+  printf '],\n  "imagery": ['
   ls "$OUT/imagery" | sed 's/^arke-//; s/\.jpg$//' | awk '{ printf "%s\"%s\"", (NR > 1 ? ", " : ""), $0 }'
   printf ']\n}\n'
 } > "$ROOT/app/data/press-kit.json"
 
-du -sh "$OUT/arke-press-kit.zip"
+du -sh "$OUT"

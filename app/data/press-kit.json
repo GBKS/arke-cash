@@ -1,7 +1,7 @@
 {
-  "zipBytes": 30709138,
   "logos": ["arke-wordmark-dark", "arke-wordmark-gold", "arke-wordmark-white"],
-  "slides": ["intro", "two-balances", "send", "recovery", "forced-move", "xray", "test-bitcoin", "get-arke"],
-  "slidesPdfBytes": 3289363,
+  "slides": ["intro", "two-balances", "send", "receive", "recovery", "forced-move", "xray", "test-bitcoin", "get-arke"],
+  "slidesPdfBytes": 3659908,
+  "screens": ["cover", "wallet-created", "home", "payment-sent", "request", "transaction", "contacts", "test-bitcoin", "xray"],
   "imagery": ["black-snakeskin", "bright-beige", "cover-3", "dark-red-blue", "light-pink-blue", "mushrooms", "picnic-blanket", "red", "tulips"]
 }

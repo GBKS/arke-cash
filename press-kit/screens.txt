@@ -1,5 +1,5 @@
-# Plain screenshots in the press kit zip. The /press page links to the
-# screen gallery instead of showing these.
+# Plain screenshots offered on /press as direct downloads, below the link
+# to the screen gallery.
 #
 # id  source
 #

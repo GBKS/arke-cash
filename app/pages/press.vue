@@ -18,9 +18,9 @@ useSeoMeta({
   twitterDescription: description
 })
 
-const zipSize = `${Math.round(kit.zipBytes / 1_000_000)} MB`
 const slidesPdfSize = `${Math.round(kit.slidesPdfBytes / 1_000_000)} MB`
 const screenCount = Object.keys(screenSizes).length
+const screenLabels: Record<string, string> = { xray: 'X-Ray' }
 
 // Each logo file is shown on the background it is meant for.
 const logoLabels: Record<string, { label: string, background: string }> = {
@@ -56,7 +56,7 @@ const colors = [
 
     <div class="intro">
       <p>Logos, the app icon, slides, screenshots, imagery and ready-to-paste descriptions, for articles, talks and meetups. Use what you need. The guidelines are short and at the bottom of this page.</p>
-      <a href="/press/arke-press-kit.zip" class="download" download>Download everything (zip, {{ zipSize }})</a>
+      <a href="/press/slides/arke-slides.pdf" class="download" download>Download the slides (PDF, {{ slidesPdfSize }})</a>
     </div>
 
     <div class="assets">
@@ -106,7 +106,6 @@ const colors = [
       <section v-if="kit.slides.length" id="slides">
         <h2><a href="#slides">Slides</a></h2>
         <p class="note">Ready-made 16:9 slides for talks and meetups. Use them as they are, or pick the ones you need.</p>
-        <a href="/press/slides/arke-slides.pdf" class="pdf" download>All slides as a PDF ({{ slidesPdfSize }})</a>
 
         <div class="grid -slides">
           <figure v-for="name in kit.slides" :key="name">
@@ -119,7 +118,10 @@ const colors = [
 
       <section id="screenshots">
         <h2><a href="#screenshots">Screenshots</a></h2>
-        <p class="note">Looking for individual screens? See all {{ screenCount }} in the <NuxtLink to="/screens">screen gallery</NuxtLink>, with captions. The zip also has a set of full-resolution screenshots for your own layouts.</p>
+        <p class="note">Looking for individual screens? See all {{ screenCount }} in the <NuxtLink to="/screens">screen gallery</NuxtLink>, with captions. For your own layouts, these come as full-resolution PNGs without a background:</p>
+        <div class="links -screens">
+          <a v-for="id in kit.screens" :key="id" :href="`/press/screenshots/arke-${id}.png`" download>{{ screenLabels[id] ?? id.replace(/-/g, ' ') }}</a>
+        </div>
       </section>
 
       <section id="imagery">
@@ -380,23 +382,17 @@ figure {
   }
 }
 
-.pdf {
-  display: inline-block;
-  margin-bottom: 28px;
-  padding: 10px 22px 12px;
-  border-radius: 100px;
-  background-color: var(--ink);
-  color: var(--paper);
-  font-size: 16px;
-  font-weight: 600;
+.links.-screens {
+  margin-top: -12px;
 
-  &:hover {
-    background-color: #291400;
+  a {
+    font-size: 16px;
+    text-transform: capitalize;
   }
 }
 
 .grid.-slides {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   @include mixins.media-query(small) {
     grid-template-columns: minmax(0, 1fr);
