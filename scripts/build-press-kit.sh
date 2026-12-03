@@ -107,7 +107,9 @@ fi
 
 # Brand imagery ---------------------------------------------------------
 
-for name in cover-3 bright-beige black-snakeskin red light-pink-blue dark-red-blue picnic-blanket tulips mushrooms; do
+# In the order the page shows them.
+IMAGERY="cover-3 byte bright-beige red tulips picnic-blanket book pigeon alligator"
+for name in $IMAGERY; do
   src="$ROOT/public/assets/images/$name@2x.jpg"
   [ -f "$src" ] || src="$ROOT/public/assets/images/$name.jpg"
   cp "$src" "$OUT/imagery/arke-$name.jpg"
@@ -134,7 +136,7 @@ fi
   printf ',\n  "screens": ['
   grep -v '^#' "$KIT/screens.txt" | awk 'NF { printf "%s\"%s\"", (n++ ? ", " : ""), $1 }'
   printf '],\n  "imagery": ['
-  ls "$OUT/imagery" | sed 's/^arke-//; s/\.jpg$//' | awk '{ printf "%s\"%s\"", (NR > 1 ? ", " : ""), $0 }'
+  printf '%s\n' $IMAGERY | awk '{ printf "%s\"%s\"", (NR > 1 ? ", " : ""), $0 }'
   printf ']\n}\n'
 } > "$ROOT/app/data/press-kit.json"
 

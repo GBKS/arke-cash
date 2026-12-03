@@ -3,5 +3,5 @@
   "slides": ["intro", "two-balances", "send", "receive", "recovery", "forced-move", "xray", "test-bitcoin", "get-arke"],
   "slidesPdfBytes": 3659908,
   "screens": ["cover", "wallet-created", "home", "payment-sent", "request", "transaction", "contacts", "test-bitcoin", "xray"],
-  "imagery": ["black-snakeskin", "bright-beige", "cover-3", "dark-red-blue", "light-pink-blue", "mushrooms", "picnic-blanket", "red", "tulips"]
+  "imagery": ["cover-3", "byte", "bright-beige", "red", "tulips", "picnic-blanket", "book", "pigeon", "alligator"]
 }

@@ -313,7 +313,7 @@ figure {
   .-photo .art {
     background:
       linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-      url('/press/previews/imagery-dark-red-blue.webp') center / cover;
+      url('/assets/images/dark-red-blue.jpg') center / cover;
   }
 }
 
